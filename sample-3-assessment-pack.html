@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- DEMONSTRATION SAMPLE by Dr. Puja Joshi — a learning & assessment resource pack.
+     Original, neutral content. Performance-criteria codes are ILLUSTRATIVE placeholders —
+     align to the current training package before real use. Edit freely. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Learning &amp; Assessment Resource Pack — Dr. Puja Joshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#1c2230;--soft:#485069;--muted:#7c8397;--navy:#1f3864;--navy-soft:#eef1f8;--ochre:#b06a2c;--line:#dfe3ec;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eceef3;color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:15.5px;line-height:1.6;padding:28px 16px;}
+.serif{font-family:"Fraunces",Georgia,serif;}
+.doc{max-width:860px;margin:0 auto;background:var(--paper);box-shadow:0 20px 60px -30px rgba(20,30,60,.4);}
+.demobar{background:var(--ochre);color:#fff;font-size:12.5px;letter-spacing:.03em;padding:9px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.demobar a{color:#fff;}
+.cover{background:var(--navy);color:#fff;padding:40px 44px;}
+.cover .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9b8d8;font-weight:700;}
+.cover h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(26px,4.5vw,38px);line-height:1.1;margin:12px 0 6px;}
+.cover .sub{color:#c7d2e8;font-size:16px;}
+.metatab{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.18);margin-top:22px;}
+.metatab div{padding:14px 0;} .metatab .l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fb0d3;} .metatab .v{font-size:15px;color:#fff;margin-top:3px;}
+.body{padding:14px 44px 48px;}
+@media(max-width:640px){.cover,.body{padding-left:22px;padding-right:22px;} .metatab{grid-template-columns:1fr 1fr;}}
+.sec{margin-top:34px;}
+.sec-tag{display:inline-block;background:var(--navy-soft);color:var(--navy);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:6px;}
+.sec h2{font-family:"Fraunces",serif;font-weight:500;font-size:26px;color:var(--navy);margin:12px 0 6px;letter-spacing:-.01em;}
+.sec h3{font-size:17px;font-weight:700;color:var(--ink);margin:20px 0 8px;}
+.sec p{color:var(--soft);margin-bottom:10px;}
+.lead{border-left:3px solid var(--ochre);padding-left:16px;color:var(--soft);font-style:italic;margin:6px 0 14px;}
+ul.clean,ol.clean{margin:6px 0 12px 20px;color:var(--soft);} ul.clean li,ol.clean li{margin-bottom:6px;}
+.lo{background:var(--navy-soft);border-radius:12px;padding:18px 22px;margin:10px 0;}
+.lo ol{margin:8px 0 0 20px;} .lo li{margin-bottom:6px;color:var(--ink);}
+.box{border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:12px 0;}
+.activity{background:#fbf6ee;border:1px solid #ecdcc4;border-radius:12px;padding:20px 22px;margin:14px 0;}
+.activity .h{font-weight:700;color:var(--ochre);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+@media(max-width:640px){.terms{grid-template-columns:1fr;}}
+.term{border:1px solid var(--line);border-radius:10px;padding:12px 14px;} .term b{color:var(--navy);} .term span{display:block;color:var(--soft);font-size:14px;margin-top:2px;}
+.q{border-bottom:1px solid var(--line);padding:16px 0;} .q:last-child{border-bottom:none;}
+.q .n{font-weight:700;color:var(--navy);} .q .guide{font-size:13.5px;color:var(--muted);margin-top:6px;background:var(--navy-soft);border-radius:8px;padding:9px 12px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px;}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.02em;}
+tr:nth-child(even) td{background:#f7f9fc;}
+.chk td:nth-child(2),.chk td:nth-child(3){text-align:center;width:52px;color:var(--muted);}
+.map td:first-child{font-weight:600;color:var(--navy);white-space:nowrap;}
+.pc{font-family:"Fraunces",serif;color:var(--ochre);font-weight:600;}
+.note{font-size:13px;color:var(--muted);margin-top:8px;}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-top:1px solid var(--line);}
+.foot a{color:var(--navy);}
+.actions{max-width:860px;margin:0 auto 14px;display:flex;justify-content:flex-end;}
+.print{background:var(--navy);color:#fff;border:none;border-radius:9px;padding:10px 18px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;}
+@media print{body{background:#fff;padding:0;} .demobar,.actions,.foot .noprint{display:none;} .doc{box-shadow:none;max-width:none;} @page{margin:14mm;}}
+</style>
+</head>
+<body>
+<div class="actions"><button class="print" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+<div class="doc">
+  <div class="demobar">
+    <span>Learning &amp; Assessment Resource · Developed by Puja Joshi, Instructional Designer</span>
+    <a href="Dr_Puja_Joshi_Portfolio.html">← back to portfolio</a>
+  </div>
+
+  <div class="cover">
+    <div class="k">Learning &amp; Assessment Resource Pack</div>
+    <!-- EDIT: change the topic/title -->
+    <h1 class="serif">Effective Communication in Community Services</h1>
+    <div class="sub">Learner guide excerpt · Assessment tool · Assessment mapping matrix</div>
+    <div class="metatab">
+      <div><div class="l">Sample unit</div><div class="v">CHCCOM-SAMPLE</div></div>
+      <div><div class="l">Level</div><div class="v">Certificate III / IV</div></div>
+      <div><div class="l">Designed by</div><div class="v">Dr. Puja Joshi</div></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <p class="note" style="margin-top:16px">I design assessment from the mapping matrix backwards — every question and observation has to earn its place against a learning outcome and the rules of evidence. This pack pairs two methods, knowledge and observation, to gather valid and sufficient evidence without over-assessing the learner. The topic is general and the performance-criteria codes are <b>illustrative</b>; in a live resource these align to the current unit of competency, with assessment conditions and foundation skills mapped alongside.</p>
+
+    <!-- SECTION A: LEARNER GUIDE -->
+    <div class="sec">
+      <span class="sec-tag">Part A · Learner Guide (excerpt)</span>
+      <h2>Communicating effectively &amp; inclusively</h2>
+      <p class="lead">"Good communication isn't just being understood — it's making sure the other person feels heard."</p>
+
+      <div class="lo">
+        <b style="color:var(--navy)">Learning outcomes —</b> by the end of this topic you will be able to:
+        <ol>
+          <li>Describe the features of effective, person-centred communication.</li>
+          <li>Apply active-listening techniques in workplace interactions.</li>
+          <li>Adapt communication to meet diverse needs and preferences.</li>
+          <li>Identify common communication barriers and strategies to overcome them.</li>
+        </ol>
+      </div>
+
+      <h3>1. What makes communication effective?</h3>
+      <p>Effective communication is a two-way exchange in which meaning is shared clearly and respectfully. In community services it is the foundation of trust, safety, and good support. It combines <b>verbal</b> (words, tone, pace), <b>non-verbal</b> (body language, eye contact, facial expression), and <b>listening</b> skills.</p>
+
+      <h3>2. Active listening</h3>
+      <p>Active listening means fully concentrating on, understanding, and responding to the speaker — not just waiting to talk. Core techniques include:</p>
+      <ul class="clean">
+        <li><b>Attending</b> — give your full attention; minimise distractions.</li>
+        <li><b>Paraphrasing</b> — restate what you heard to confirm understanding.</li>
+        <li><b>Clarifying</b> — ask open questions to fill gaps.</li>
+        <li><b>Reflecting feelings</b> — acknowledge the emotion behind the words.</li>
+      </ul>
+
+      <h3>3. Communicating with diverse people</h3>
+      <p>People differ in language, culture, ability, and communication preference. Adapt by offering interpreters, using plain language, checking preferred names and pronouns, and providing information in accessible formats.</p>
+
+      <h3>4. Common barriers</h3>
+      <ul class="clean">
+        <li>Jargon and acronyms that exclude the listener.</li>
+        <li>Noise, interruptions, or lack of privacy.</li>
+        <li>Assumptions and unconscious bias.</li>
+        <li>Emotional state — stress, fear, or distress on either side.</li>
+      </ul>
+
+      <div class="activity">
+        <div class="h">Reflection activity</div>
+        Think of a recent interaction that didn't go as planned. Which barrier was present? Which active-listening technique could have changed the outcome? Write 3–4 sentences.
+      </div>
+
+      <h3>Key terms</h3>
+      <div class="terms">
+        <div class="term"><b>Person-centred</b><span>Placing the individual's needs, choices, and dignity at the centre of support.</span></div>
+        <div class="term"><b>Active listening</b><span>Fully concentrating on, understanding, and responding to a speaker.</span></div>
+        <div class="term"><b>Non-verbal cues</b><span>Body language, tone, and expression that carry meaning beyond words.</span></div>
+        <div class="term"><b>Cultural safety</b><span>An environment where a person's identity and beliefs are respected, as defined by them.</span></div>
+      </div>
+    </div>
+
+    <!-- SECTION B: ASSESSMENT TOOL -->
+    <div class="sec">
+      <span class="sec-tag">Part B · Assessment Tool</span>
+      <h2>Assessment instruments</h2>
+      <div class="box">
+        <b>Assessment overview.</b> This tool gathers evidence across two methods to satisfy the principles of assessment (valid, reliable, flexible, fair) and the rules of evidence (valid, sufficient, current, authentic).
+        <ul class="clean" style="margin-top:8px;margin-bottom:0">
+          <li><b>Task 1 — Knowledge questions:</b> written short-answer responses.</li>
+          <li><b>Task 2 — Observation:</b> demonstration of communication skills in a role-play or workplace interaction.</li>
+        </ul>
+      </div>
+
+      <h3>Task 1 — Knowledge questions</h3>
+      <div class="q"><span class="n">Q1.</span> Describe two features of effective, person-centred communication.
+        <div class="guide">Assessor guide: learner identifies two valid features (e.g. two-way exchange, respect, clarity, listening) with a brief explanation.</div></div>
+      <div class="q"><span class="n">Q2.</span> Explain three active-listening techniques and when you would use each.
+        <div class="guide">Assessor guide: three techniques (attending, paraphrasing, clarifying, reflecting) each with an appropriate context.</div></div>
+      <div class="q"><span class="n">Q3.</span> Give two strategies for adapting communication to meet a diverse need.
+        <div class="guide">Assessor guide: two valid strategies (e.g. interpreter, plain language, accessible format, preferred name/pronoun).</div></div>
+      <div class="q"><span class="n">Q4.</span> Identify one communication barrier and describe how you would overcome it.
+        <div class="guide">Assessor guide: one barrier correctly identified with a realistic, relevant strategy.</div></div>
+
+      <h3>Task 2 — Observation checklist</h3>
+      <p>The assessor observes the learner in a role-play or workplace interaction and marks each behaviour as <b>S</b> (Satisfactory) or <b>NYS</b> (Not Yet Satisfactory).</p>
+      <table class="chk">
+        <thead><tr><th>Observable behaviour</th><th>S</th><th>NYS</th><th>Assessor comments</th></tr></thead>
+        <tbody>
+          <tr><td>Introduces self and confirms the person's preferred name</td><td>☐</td><td>☐</td><td></td></tr>
+          <tr><td>Uses attending behaviours (eye contact, open posture)</td><td>☐</td><td>☐</td><td></td></tr>
+          <tr><td>Paraphrases and clarifies to confirm understanding</td><td>☐</td><td>☐</td><td></td></tr>
+          <tr><td>Reflects the person's feelings appropriately</td><td>☐</td><td>☐</td><td></td></tr>
+          <tr><td>Adapts language/format to the person's needs</td><td>☐</td><td>☐</td><td></td></tr>
+          <tr><td>Uses plain language, free of unexplained jargon</td><td>☐</td><td>☐</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION C: MAPPING MATRIX -->
+    <div class="sec">
+      <span class="sec-tag">Part C · Assessment Mapping Matrix</span>
+      <h2>Evidence &amp; coverage mapping</h2>
+      <p>The matrix evidences that each assessment item addresses the intended learning outcomes and (illustrative) unit requirements — the backbone of audit-ready, compliant assessment.</p>
+      <table class="map">
+        <thead><tr><th>Assessment item</th><th>Learning outcome</th><th>Element / PC (illustrative)</th><th>Method</th><th>Evidence type</th></tr></thead>
+        <tbody>
+          <tr><td>Q1</td><td>LO1</td><td><span class="pc">1.1, 1.2</span></td><td>Knowledge</td><td>Written response</td></tr>
+          <tr><td>Q2</td><td>LO2</td><td><span class="pc">2.1, 2.3</span></td><td>Knowledge</td><td>Written response</td></tr>
+          <tr><td>Q3</td><td>LO3</td><td><span class="pc">3.1</span></td><td>Knowledge</td><td>Written response</td></tr>
+          <tr><td>Q4</td><td>LO4</td><td><span class="pc">4.2</span></td><td>Knowledge</td><td>Written response</td></tr>
+          <tr><td>Observation 1–2</td><td>LO2</td><td><span class="pc">2.1, 2.2</span></td><td>Observation</td><td>Assessor checklist</td></tr>
+          <tr><td>Observation 3–4</td><td>LO1, LO2</td><td><span class="pc">1.2, 2.3</span></td><td>Observation</td><td>Assessor checklist</td></tr>
+          <tr><td>Observation 5–6</td><td>LO3, LO4</td><td><span class="pc">3.1, 4.1</span></td><td>Observation</td><td>Assessor checklist</td></tr>
+        </tbody>
+      </table>
+      <p class="note">PC codes shown are placeholders to demonstrate mapping structure. In a live resource these map to the exact elements and performance criteria of the current unit of competency, with foundation skills and assessment conditions mapped alongside.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="noprint">Developed by <b>Puja Joshi</b> · Instructional Designer, Melbourne<br></span>
+    <a href="Dr_Puja_Joshi_Portfolio.html">← back to portfolio</a>
+  </div>
+</div>
+</body>
+</html>
