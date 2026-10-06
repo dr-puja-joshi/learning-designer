@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Dr Puja Joshi, instructional design portfolio.
+  To add a photo: save a square headshot as img/puja.jpg (about 600 x 600 px). It appears automatically.
+  To add real Articulate links later: add them next to each work sample (search for "Articulate link").
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Puja Joshi, Instructional Designer, Melbourne</title>
+<meta name="description" content="Portfolio of Dr Puja Joshi, a Melbourne instructional designer and eLearning developer (Articulate 360, Moodle) with a PhD in Human Development. Work samples, experience and contact details.">
+<meta property="og:title" content="Dr Puja Joshi, Instructional Designer">
+<meta property="og:description" content="Instructional designer and eLearning developer in Melbourne. Work samples, storyboards and experience.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dr-puja-joshi.github.io/learning-designer/img/thumb-scenario.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* navigation */
+.nav{border-bottom:1px solid var(--line);background:var(--paper);}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;}
+.nav .name{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;}
+.nav ul{list-style:none;display:flex;gap:24px;align-items:center;font-size:.98rem;}
+.nav ul a{color:var(--ink-2);text-decoration:none;}
+.nav ul a:hover{color:var(--gum);text-decoration:underline;}
+.nav ul a.btn{padding:.45em 1em;font-size:.95rem;color:#fff;text-decoration:none;}
+@media(max-width:760px){.nav ul li.hide-sm{display:none;}}
+.nav .name,.nav ul a{white-space:nowrap;}
+@media(max-width:480px){.nav ul li:not(:last-child){display:none;}}
+
+/* intro */
+.intro{padding:64px 0 56px;display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:start;}
+@media(max-width:860px){.intro{grid-template-columns:1fr;gap:32px;padding:40px 0;}}
+.intro .role{font-size:1.15rem;color:var(--ink-2);margin-top:8px;}
+.statement{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.4;font-weight:500;color:var(--ink);margin:28px 0 18px;max-width:30ch;}
+.intro p.more{color:var(--ink-2);}
+.contact-line{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;font-size:1rem;}
+.side figure{margin-bottom:18px;}
+.side figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);}
+.facts{border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line);}
+.facts div:last-child{border-bottom:none;}
+.facts dt{font-weight:700;}
+.facts dd{color:var(--ink-2);font-size:.95rem;}
+
+/* sections */
+.band{padding:64px 0;}
+.band.wash{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.band h2{margin-bottom:10px;}
+.band .sub{color:var(--ink-2);margin-bottom:30px;}
+
+/* work samples */
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+@media(max-width:760px){.samples{grid-template-columns:1fr;}}
+.sample{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;}
+.sample .shot{display:block;border-bottom:1px solid var(--line);background:var(--wash);}
+.sample .shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;}
+.sample .text{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;}
+.sample h3{margin-bottom:6px;}
+.sample h3 a{color:var(--ink);text-decoration:none;}
+.sample h3 a:hover{color:var(--gum);text-decoration:underline;}
+.sample p{color:var(--ink-2);font-size:1rem;margin-bottom:12px;}
+.sample .format{font-size:.92rem;color:var(--muted);margin-top:auto;margin-bottom:14px;}
+.sample .open{font-weight:700;}
+.honesty{margin-top:28px;font-size:.98rem;color:var(--ink-2);max-width:72ch;}
+
+/* projects */
+.project{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:30px 0;border-top:1px solid var(--line);}
+.project:last-child{border-bottom:1px solid var(--line);}
+@media(max-width:760px){.project{grid-template-columns:1fr;gap:10px;}}
+.project h3{font-size:1.2rem;}
+.project .tags{color:var(--muted);font-size:.92rem;margin-top:6px;}
+.project dl{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;}
+.project dt{font-weight:700;}
+.project dd{color:var(--ink-2);}
+@media(max-width:480px){.project dl{grid-template-columns:1fr;gap:0;} .project dd{margin-bottom:8px;}}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border-top:4px solid var(--gum);}
+@media(max-width:860px){.process{grid-template-columns:1fr;}}
+.process li{list-style:none;padding:18px 18px 0 0;}
+@media(max-width:860px){.process li{padding:16px 0;border-bottom:1px solid var(--line);}}
+.process h3{font-size:1.1rem;margin-bottom:4px;}
+.process h3::before{counter-increment:s;content:counter(s) ". ";color:var(--gum);}
+.process p{font-size:.98rem;color:var(--ink-2);}
+
+/* experience */
+.timeline{list-style:none;border-left:3px solid var(--gum-tint);margin-left:6px;}
+.timeline li{position:relative;padding:0 0 30px 28px;}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--gum);}
+.timeline li.break::before{border-color:var(--line);}
+.timeline .when{font-weight:700;color:var(--gum);font-size:.95rem;}
+.timeline h3{font-size:1.15rem;margin:2px 0;}
+.timeline .where{color:var(--ink-2);margin-bottom:6px;}
+.timeline ul{padding-left:1.2em;color:var(--ink-2);}
+.timeline ul li{padding:0;margin:3px 0;}
+.timeline ul li::before{display:none;}
+
+/* skills and credentials */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:20px;}}
+.cols h3{font-size:1.1rem;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--gum-tint);}
+.cols ul{list-style:none;color:var(--ink-2);}
+.cols li{padding:4px 0;}
+.creds{list-style:none;}
+.creds li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);}
+.creds .yr{font-weight:700;color:var(--gum);}
+.creds .what{color:var(--ink-2);}
+.creds strong{color:var(--ink);display:block;}
+
+/* contact */
+.contact{background:var(--gum-dark);color:#fff;padding:64px 0 28px;}
+.contact h2{color:#fff;}
+.contact p{color:#d8e6df;}
+.contact a{color:#fff;}
+.contact .big{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.8rem);display:inline-block;margin:20px 0 14px;}
+.contact .line{display:flex;flex-wrap:wrap;gap:10px 26px;}
+.contact .btn{background:var(--wattle);border-color:var(--wattle);color:var(--ink);}
+.contact .btn:hover{background:#fff;border-color:#fff;color:var(--ink);}
+.contact footer{margin-top:48px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:.9rem;color:#b9cfc5;}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">Dr Puja Joshi</a>
+    <ul>
+      <li><a href="#work">Work samples</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#contact">Contact</a></li>
+      <li><a class="btn" href="Dr_Puja_Joshi_Instructional_Designer_CV.docx" download>Download CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <section class="intro" aria-labelledby="who">
+      <div>
+        <h1 id="who">Dr Puja Joshi</h1>
+        <p class="role">Instructional designer and eLearning developer, Melbourne</p>
+        <p class="statement">I design learning for people whose job is caring for others, and I build it so they can use it on a busy shift.</p>
+        <p class="more">For the past four years I've designed eLearning, learner guides, facilitator guides and assessments in health and community services: mental health, infection control, workplace safety, diversity and more. Before that I completed a PhD in Human Development, which is still how I think about learning: who the learner is, what they need to do differently, and what will help them get there.</p>
+        <p class="more" style="margin-top:12px">I work in Articulate Storyline 360, Rise 360 and Moodle, and I'm most useful on projects where complex content has to become clear and practical.</p>
+        <div class="contact-line">
+          <a href="mailto:poojajoshidr81@gmail.com">poojajoshidr81@gmail.com</a>
+          <a href="tel:+61468419578">0468 419 578</a>
+          <a href="https://www.linkedin.com/in/dr-puja-joshi/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <aside class="side" aria-label="At a glance">
+        <figure><img src="img/puja.jpg" alt="Dr Puja Joshi" width="600" height="600" onerror="this.closest('figure').remove()"></figure>
+        <dl class="facts">
+          <div><dt>PhD, Human Development</dt><dd>Assessed as equivalent to an Australian doctorate</dd></div>
+          <div><dt>TAE40122</dt><dd>Certificate IV in Training and Assessment</dd></div>
+          <div><dt>4 years in learning design</dt><dd>Health and community services</dd></div>
+          <div><dt>Based in Werribee</dt><dd>Australian permanent resident, full working rights</dd></div>
+        </dl>
+      </aside>
+    </section>
+  </div>
+
+  <section class="band wash" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Work samples</h2>
+      <p class="sub">Four original samples that show different parts of my work, from design document to finished interaction.</p>
+      <div class="samples">
+        <article class="sample">
+          <a class="shot" href="sample-2-scenario.html" tabindex="-1" aria-hidden="true"><img src="img/thumb-scenario.png" alt="" loading="lazy" width="960" height="600"></a>
+          <div class="text">
+            <h3><a href="sample-2-scenario.html">Responding with empathy</a></h3>
+            <p>A branching conversation with Maria, a client whose support worker is changing. Each choice changes how she replies and how much she trusts you.</p>
+            <p class="format">Branching scenario, about 10 minutes. Designed for Storyline 360.</p>
+            <a class="open" href="sample-2-scenario.html">Try the scenario</a>
+            <!-- Articulate link: add the Review 360 link for the Storyline build here -->
+          </div>
+        </article>
+        <article class="sample">
+          <a class="shot" href="sample-4-storyboard.html" tabindex="-1" aria-hidden="true"><img src="img/thumb-storyboard.png" alt="" loading="lazy" width="960" height="600"></a>
+          <div class="text">
+            <h3><a href="sample-4-storyboard.html">Storyboard for the empathy scenario</a></h3>
+            <p>The design brief and slide-by-slide storyboard behind the scenario: objectives, evaluation plan, on-screen text, narration, variables and triggers.</p>
+            <p class="format">Design document and storyboard. Printable.</p>
+            <a class="open" href="sample-4-storyboard.html">Read the storyboard</a>
+          </div>
+        </article>
+        <article class="sample">
+          <a class="shot" href="sample-1-microlearning.html" tabindex="-1" aria-hidden="true"><img src="img/thumb-microlearning.png" alt="" loading="lazy" width="960" height="600"></a>
+          <div class="text">
+            <h3><a href="sample-1-microlearning.html">Working with diverse people</a></h3>
+            <p>A five-minute module for new support workers on inclusive practice, ending with a scenario-based knowledge check.</p>
+            <p class="format">Microlearning, about 5 minutes. Designed for Rise 360.</p>
+            <a class="open" href="sample-1-microlearning.html">Open the module</a>
+            <!-- Articulate link: add the Review 360 link for the Rise build here -->
+          </div>
+        </article>
+        <article class="sample">
+          <a class="shot" href="sample-3-assessment-pack.html" tabindex="-1" aria-hidden="true"><img src="img/thumb-assessment.png" alt="" loading="lazy" width="960" height="600"></a>
+          <div class="text">
+            <h3><a href="sample-3-assessment-pack.html">Communication resource pack</a></h3>
+            <p>A learner guide excerpt, assessment tool and mapping matrix, showing how content, tasks and outcomes line up.</p>
+            <p class="format">Learner guide and assessment. Printable.</p>
+            <a class="open" href="sample-3-assessment-pack.html">View the pack</a>
+          </div>
+        </article>
+      </div>
+      <p class="honesty">My client work is confidential, so these samples use original content on general topics. The interactive ones are built as web pages so they open on any device without a login. Each one includes notes on how I'd produce it in Articulate for a live project, and I'm happy to walk through my Storyline and Rise source files in an interview.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="proj-h">
+    <div class="wrap">
+      <h2 id="proj-h">Selected projects</h2>
+      <p class="sub">From my current role. Details are kept general to respect client confidentiality.</p>
+
+      <div class="project">
+        <div><h3>Interactive online learning in Moodle</h3><p class="tags">Moodle, Rise 360, Storyline 360, WCAG 2.1</p></div>
+        <dl>
+          <dt>Challenge</dt><dd>Online learners were working through long, document-heavy content with little chance to practise or check their understanding.</dd>
+          <dt>What I did</dt><dd>Restructured courses in Moodle with clear learner pathways, built scenarios, knowledge checks and practice activities in Rise and Storyline, checked them for accessibility, and ran live support sessions on Zoom.</dd>
+          <dt>Result</dt><dd>Self-paced courses with practice and feedback built in, so learners can test themselves before formal assessment.</dd>
+        </dl>
+      </div>
+
+      <div class="project">
+        <div><h3>Clear learning on complex topics</h3><p class="tags">Learner and facilitator guides, SME collaboration</p></div>
+        <dl>
+          <dt>Challenge</dt><dd>New community services workers needed to understand topics like mental health, infection control and workplace safety, and apply them on the job. Trainers needed materials they could deliver consistently.</dd>
+          <dt>What I did</dt><dd>Worked with subject-matter experts to turn technical content into plain-language learner guides, facilitator guides, session plans and activities built around realistic workplace situations.</dd>
+          <dt>Result</dt><dd>Learning resources across 15+ units at Certificate III, Certificate IV and Diploma level that learners can work through independently.</dd>
+        </dl>
+      </div>
+
+      <div class="project">
+        <div><h3>Assessments that test real practice</h3><p class="tags">Assessment design, outcome mapping, validation</p></div>
+        <dl>
+          <dt>Challenge</dt><dd>A training provider needed Diploma-level assessments that showed whether learners could do the job, were accessible to learners from diverse backgrounds, and would stand up to external audit.</dd>
+          <dt>What I did</dt><dd>Designed case studies, role plays, workplace projects, observation checklists and knowledge questions, each mapped to a learning outcome, and wrote realistic scenarios with SMEs.</dd>
+          <dt>Result</dt><dd>A complete, mapped assessment suite reviewed through peer validation, giving assessors consistent evidence to make decisions.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wash" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How I work</h2>
+      <p class="sub">I use ADDIE as the structure and work in short review cycles inside it, so SMEs see a prototype early rather than a finished product late.</p>
+      <ol class="process">
+        <li><h3>Analyse</h3><p>Find the performance gap, who the learners are and where they'll do the training.</p></li>
+        <li><h3>Design</h3><p>Write measurable objectives, choose the format and storyboard around real situations.</p></li>
+        <li><h3>Develop</h3><p>Build in Storyline, Rise or Moodle and review with SMEs for accuracy and accessibility.</p></li>
+        <li><h3>Implement</h3><p>Publish to the LMS, brief facilitators and support learners.</p></li>
+        <li><h3>Evaluate</h3><p>Use feedback and results against the objectives to improve the next version.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <h2 id="exp-h" style="margin-bottom:30px">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <div class="when">Nov 2022 to now</div>
+          <h3>Consultant Specialist, Learning and Assessment Resource Design</h3>
+          <div class="where">Chelson Gordon Consultancy, Melbourne</div>
+          <ul>
+            <li>Design and build learning for health and community services qualifications, from analysis to delivery-ready resources.</li>
+            <li>Develop interactive activities in Articulate Rise 360 and Storyline 360, and author courses in Moodle.</li>
+            <li>Write storyboards, learner and facilitator guides, session plans and assessments with SMEs.</li>
+            <li>Take part in validation and quality review, and run online learner support sessions.</li>
+          </ul>
+        </li>
+        <li class="break">
+          <div class="when">2019 to 2022</div>
+          <h3>Career break</h3>
+          <div class="where">Relocated to Australia and took parental leave.</div>
+        </li>
+        <li>
+          <div class="when">2017 to 2019</div>
+          <h3>Teaching Assistant, Human Development and Family Studies</h3>
+          <div class="where">Maharana Pratap University of Agriculture and Technology, India</div>
+          <ul>
+            <li>Wrote course manuals, learning materials and assessments, and contributed to curriculum design.</li>
+            <li>Taught tutorials and postgraduate lectures in lifespan development, adulthood, and early childhood care and education.</li>
+            <li>Supervised master's students through their thesis research and writing.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band wash" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 id="skills-h" style="margin-bottom:26px">Skills and tools</h2>
+      <div class="cols">
+        <div><h3>Learning design</h3><ul>
+          <li>Needs analysis and objectives</li><li>Storyboarding and scripting</li><li>Scenario-based learning</li><li>Microlearning and blended learning</li><li>ADDIE and SAM</li><li>Adult learning principles</li></ul></div>
+        <div><h3>Tools</h3><ul>
+          <li>Articulate Storyline 360</li><li>Articulate Rise 360</li><li>Moodle (authoring and admin)</li><li>SCORM publishing</li><li>Camtasia and Canva</li><li>Microsoft 365, Teams, Zoom</li></ul></div>
+        <div><h3>Assessment and quality</h3><ul>
+          <li>Assessment design and mapping</li><li>Evaluation (Kirkpatrick)</li><li>WCAG 2.1 AA accessibility</li><li>SME and stakeholder collaboration</li><li>Validation and quality review</li><li>VET compliance (ASQA)</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ed-h">
+    <div class="wrap">
+      <h2 id="ed-h" style="margin-bottom:20px">Education and credentials</h2>
+      <ul class="creds">
+        <li><span class="yr">2026</span><span class="what"><strong>Articulate Storyline 360 and Rise 360</strong>LinkedIn Learning</span></li>
+        <li><span class="yr">Current</span><span class="what"><strong>TAE40122 Certificate IV in Training and Assessment</strong>Australian VET trainer and assessor qualification</span></li>
+        <li><span class="yr">2019</span><span class="what"><strong>PhD, Human Development and Family Studies</strong>Maharana Pratap University of Agriculture and Technology. Assessed as equivalent to an Australian doctoral degree.</span></li>
+        <li><span class="yr">2015</span><span class="what"><strong>M.Sc., Human Development and Family Studies</strong>Maharana Pratap University of Agriculture and Technology</span></li>
+        <li><span class="yr">2013</span><span class="what"><strong>B.Sc., Foods and Nutrition</strong>G.B. Pant University of Agriculture and Technology</span></li>
+        <li><span class="yr">2013 to 2017</span><span class="what"><strong>Honours</strong>International Young Scientist Award (2017), UGC-NET and UGC Junior Research Fellowship (2014), ICAR Junior Research Fellowship (2013)</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact" aria-labelledby="c-h">
+  <div class="wrap">
+    <h2 id="c-h">Get in touch</h2>
+    <p>I'm looking for instructional designer and learning designer roles in Melbourne.</p>
+    <a class="big" href="mailto:poojajoshidr81@gmail.com">poojajoshidr81@gmail.com</a>
+    <div class="line">
+      <a href="tel:+61468419578">0468 419 578</a>
+      <a href="https://www.linkedin.com/in/dr-puja-joshi/" target="_blank" rel="noopener">LinkedIn</a>
+      <span>Werribee, Melbourne. Australian permanent resident.</span>
+    </div>
+    <p style="margin-top:26px"><a class="btn" href="Dr_Puja_Joshi_Instructional_Designer_CV.docx" download>Download my CV</a></p>
+    <footer>© 2026 Dr Puja Joshi</footer>
+  </div>
+</section>
+
+</body>
+</html>

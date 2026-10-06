@@ -1,0 +1,52 @@
+/* Shared styles for Dr Puja Joshi's portfolio.
+   Body type: Atkinson Hyperlegible (Braille Institute, designed for legibility).
+   Headings: Literata (a serif drawn for long-form reading). */
+
+:root{
+  --paper:#ffffff;
+  --wash:#f3f6f4;          /* very light eucalyptus wash for alternate bands */
+  --ink:#1d2b2a;           /* deep green-slate for text */
+  --ink-2:#465753;         /* secondary text */
+  --muted:#6b7a76;
+  --gum:#2f6250;           /* eucalyptus green, primary */
+  --gum-dark:#234a3c;
+  --gum-tint:#e3eee8;
+  --wattle:#f2cf5b;        /* highlighter yellow, used sparingly */
+  --line:#d6dfdb;
+  --good:#2f6250; --good-bg:#e3eee8;
+  --warn:#8a5a00; --warn-bg:#fbf0d4;
+  --bad:#a13a3a;  --bad-bg:#f8e4e2;
+  --radius:10px;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{color:var(--gum);text-underline-offset:3px;text-decoration-thickness:1px;}
+a:hover{color:var(--gum-dark);text-decoration-thickness:2px;}
+:focus-visible{outline:3px solid var(--wattle);outline-offset:2px;border-radius:4px;}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--ink);letter-spacing:-.005em;}
+h1{font-size:clamp(2.2rem,5.5vw,3.4rem);}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);}
+h3{font-size:1.25rem;}
+p{max-width:68ch;}
+strong{font-weight:700;}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+.narrow{max-width:760px;margin:0 auto;padding:0 24px;}
+
+/* the one decorative device: a highlighter stroke, as on an annotated learner guide */
+.hl{background:linear-gradient(transparent 58%, var(--wattle) 58%, var(--wattle) 92%, transparent 92%);padding:0 .1em;}
+
+.btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:1rem;background:var(--gum);color:#fff;border:2px solid var(--gum);border-radius:8px;padding:.7em 1.3em;text-decoration:none;cursor:pointer;}
+.btn:hover{background:var(--gum-dark);border-color:var(--gum-dark);color:#fff;}
+.btn.secondary{background:transparent;color:var(--gum);}
+.btn.secondary:hover{background:var(--gum-tint);color:var(--gum-dark);}
+
+.back{display:inline-block;font-size:.95rem;margin:20px 0;}
+.small{font-size:.9rem;color:var(--muted);}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}

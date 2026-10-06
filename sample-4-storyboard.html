@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Demonstration sample by Dr Puja Joshi: design brief and Storyline storyboard for the
+     "Responding with Empathy" scenario. Original content written as a working document. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storyboard: Responding with Empathy – sample by Dr Puja Joshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+body{background:#e9eeeb;font-size:16.5px;}
+.bar{max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.doc{max-width:1120px;margin:0 auto 40px;background:var(--paper);box-shadow:0 1px 3px rgba(29,43,42,.12),0 12px 32px -18px rgba(29,43,42,.3);}
+.head{border-top:10px solid var(--gum);padding:34px 44px 24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;}
+.head .type{color:var(--gum);font-weight:700;}
+.head h1{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-top:4px;}
+.stamp{border:2px solid var(--wattle);background:#fdf8e6;border-radius:6px;padding:8px 14px;font-size:.9rem;text-align:right;}
+.body{padding:0 44px 44px;}
+@media(max-width:760px){.head{grid-template-columns:1fr;padding:26px 20px 18px;} .stamp{text-align:left;} .body{padding:0 20px 30px;}}
+h2{font-size:1.45rem;margin:34px 0 12px;padding-top:20px;border-top:2px solid var(--gum);}
+h3{font-size:1.1rem;margin:20px 0 6px;}
+p,li{color:var(--ink-2);}
+ul,ol{padding-left:1.3em;margin:6px 0 12px;} li{margin-bottom:4px;}
+.brief{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.brief dt,.brief dd{padding:11px 16px;border-bottom:1px solid var(--line);}
+.brief dt{font-weight:700;background:var(--wash);}
+.brief dd{color:var(--ink-2);}
+.brief dt:last-of-type,.brief dd:last-of-type{border-bottom:none;}
+@media(max-width:640px){.brief{grid-template-columns:1fr;} .brief dt{border-bottom:none;padding-bottom:2px;}}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:860px;}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top;}
+th:last-child,td:last-child{border-right:none;}
+tbody tr:last-child td{border-bottom:none;}
+thead th{background:var(--gum);color:#fff;position:sticky;top:0;}
+td.id{font-weight:700;white-space:nowrap;background:var(--wash);}
+td .ost{display:block;background:var(--gum-tint);border-radius:4px;padding:6px 8px;margin:6px 0;color:var(--ink);}
+td .dev{display:block;font-size:.88rem;}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:var(--wash);padding:1px 5px;border-radius:4px;color:var(--gum-dark);}
+.vars td,.vars th{min-width:0;}
+.vars table{min-width:600px;}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;}
+.flow span{border:2px solid var(--gum);border-radius:6px;padding:6px 12px;font-weight:700;font-size:.92rem;}
+.flow i{font-style:normal;color:var(--muted);}
+.questions li{margin-bottom:8px;}
+.foot{border-top:1px solid var(--line);padding:18px 44px;font-size:.9rem;color:var(--muted);}
+@media print{body{background:#fff;font-size:10pt;} .bar,.foot{display:none;} .doc{box-shadow:none;max-width:none;} table{min-width:0;} @page{size:A4 landscape;margin:12mm;}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">Back to portfolio</a><span><a href="sample-2-scenario.html">Try the built scenario</a> &nbsp; <button class="btn secondary" type="button" onclick="window.print()">Print or save as PDF</button></span></div>
+
+<article class="doc">
+  <header class="head">
+    <div>
+      <div class="type">Design brief and storyboard</div>
+      <h1>Responding with empathy: a branching scenario</h1>
+    </div>
+    <div class="stamp"><strong>v0.3</strong>, ready for SME review<br>Author: Dr Puja Joshi</div>
+  </header>
+
+  <div class="body">
+    <h2>1. Design brief</h2>
+    <dl class="brief">
+      <dt>The need</dt><dd>Client feedback shows people feel unheard when their care changes, for example a new support worker or a reduced service. Coordinators know the policy but often lead with logistics rather than with the person.</dd>
+      <dt>Audience</dt><dd>Care coordinators and senior support workers in home and community care. Mixed experience, mostly confident with computers, often completing training on a laptop at the office.</dd>
+      <dt>Performance objective</dt><dd>When a client is upset about a change to their care, the coordinator acknowledges the client's feelings, works out a solution with them, and agrees on a specific follow-up.</dd>
+      <dt>Enabling objectives</dt><dd>
+        <ol style="margin:0">
+          <li>Distinguish an empathetic response from reassurance and from a procedural response.</li>
+          <li>Choose a response that involves the client in solving the problem.</li>
+          <li>Close a conversation with a concrete, time-bound commitment.</li>
+        </ol></dd>
+      <dt>Approach</dt><dd>One realistic situation with three escalating decisions. Each choice changes the client's reply and a trust level that carries forward. Coaching feedback follows each choice, and a debrief replays the learner's path.</dd>
+      <dt>Duration</dt><dd>About 10 minutes.</dd>
+      <dt>Tool and output</dt><dd>Articulate Storyline 360, 16:9 player, published to SCORM 1.2 and tracked as complete on reaching the debrief slide.</dd>
+      <dt>Accessibility</dt><dd>WCAG 2.1 AA: all narration captioned, alt text on images, a logical focus order on every slide, keyboard-operable choices, text contrast of at least 4.5:1, and trust shown with words as well as colour.</dd>
+      <dt>Evaluation</dt><dd>Level 1: a two-question reaction survey at the end. Level 2: pathway data from the LMS (how many learners reach "Reassured" on their first attempt). Level 3: team leaders use the same three behaviours as a checklist in one observed client conversation.</dd>
+    </dl>
+
+    <h2>2. Structure</h2>
+    <div class="flow" aria-label="Slide flow">
+      <span>1.1 Title</span><i>to</i><span>1.2 The situation</span><i>to</i><span>1.3 Decision 1</span><i>to</i><span>1.4 Decision 2</span><i>to</i><span>1.5 Decision 3</span><i>to</i><span>1.6 Debrief</span><i>to</i><span>1.7 Key points</span>
+    </div>
+    <p>Every decision slide has three choice layers. Choices don't send the learner to different slides; instead, they change Maria's reply and the trust variable, so the conversation stays coherent and the build stays maintainable.</p>
+
+    <h3>Variables</h3>
+    <div class="tablewrap vars"><table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>Trust</code></td><td>Number</td><td>1</td><td>Maria's trust, 0 to 4. Changes by +1, 0 or −1 per choice. Drives the face state, meter and debrief.</td></tr>
+        <tr><td><code>Path1</code> to <code>Path3</code></td><td>Text</td><td>blank</td><td>Stores the wording of each choice for the debrief recap.</td></tr>
+        <tr><td><code>BestCount</code></td><td>Number</td><td>0</td><td>Counts strongest responses, shown in the debrief.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>3. Storyboard</h2>
+    <p class="small">OST means on-screen text. Narration is read by a voice actor and captioned.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col" style="width:70px">Slide</th><th scope="col" style="width:30%">Visuals and on-screen text</th><th scope="col" style="width:28%">Narration</th><th scope="col">Interactions and developer notes</th></tr></thead>
+      <tbody>
+        <tr><td class="id">1.1</td>
+          <td>Photo: a kitchen table with two cups of tea, warm natural light. No people.
+            <span class="ost">Responding with empathy</span>
+            <span class="ost">Practise a conversation with a client whose support worker is changing.</span></td>
+          <td>"Changes to someone's care can feel bigger to them than they look on a roster. In this scenario you'll practise one of those conversations."</td>
+          <td><span class="dev">Start button appears when narration ends. Reset <code>Trust</code> to 1, <code>BestCount</code> to 0, clear <code>Path1–3</code> on timeline start, so a retry starts clean.</span></td></tr>
+        <tr><td class="id">1.2</td>
+          <td>Character: Maria, 72, seated at her kitchen table, neutral expression.
+            <span class="ost">Maria has had the same support worker for two years. That worker is moving to another area next week. Maria found out by phone this morning.</span>
+            <span class="ost">Your role: Maria's care coordinator, visiting her at home.</span></td>
+          <td>Narration reads the OST.</td>
+          <td><span class="dev">Trust meter appears top right, showing 1 of 4 with the label "Guarded". "Start the conversation" button.</span></td></tr>
+        <tr><td class="id">1.3</td>
+          <td>Maria, upset expression. Speech bubble:
+            <span class="ost">"So after two years you just swap my worker like I'm nothing? I don't want a stranger in my home."</span>
+            Three choice buttons (see scenario script).</td>
+          <td>Maria (voice actor) reads her line. No narration on choices, so learners read at their own pace.</td>
+          <td><span class="dev">Each choice shows its layer: Maria's reply (audio + bubble), new expression state, coaching panel.<br>Strong: <code>Trust</code> +1, <code>BestCount</code> +1. Partial: no change. Weak: <code>Trust</code> −1.<br>Set <code>Path1</code> to the choice text. Hide other choices once one is selected. "Continue" appears when reply audio ends.</span></td></tr>
+        <tr><td class="id">1.4</td>
+          <td>Maria's expression is set from <code>Trust</code> on timeline start.
+            <span class="ost">"It took me so long to trust her. Now I'll have to explain everything again."</span></td>
+          <td>Maria reads her line.</td>
+          <td><span class="dev">Same pattern as 1.3; writes <code>Path2</code>. Strong choice offers a handover visit with the current worker.</span></td></tr>
+        <tr><td class="id">1.5</td>
+          <td><span class="ost">"A handover might help. But what if the new person doesn't listen the way she does?"</span></td>
+          <td>Maria reads her line.</td>
+          <td><span class="dev">Same pattern; writes <code>Path3</code>. Strong choice: write down preferences together and phone after the first two visits.</span></td></tr>
+        <tr><td class="id">1.6</td>
+          <td>Debrief. Headline and paragraph from three states, by <code>Trust</code>: 4 "Maria trusts you to manage the change", 2–3 "Maria is willing to give it a go", 0–1 "Maria has stopped telling you what she needs".
+            <span class="ost">Your path: %Path1%, %Path2%, %Path3%</span></td>
+          <td>Short narration per state, for example: "Maria ends the conversation with a plan she helped make."</td>
+          <td><span class="dev">States change on timeline start using <code>Trust</code>. Text variables reference the path. "Try again" jumps to 1.1. Complete course trigger fires here for SCORM.</span></td></tr>
+        <tr><td class="id">1.7</td>
+          <td><span class="ost">What strong responses have in common: acknowledge the feeling first; solve the problem with the person; give choice back; agree on a follow-up.</span>
+            Link to the organisation's "Changes to services" procedure (PDF).</td>
+          <td>"Use these four habits in your next conversation about a change in care."</td>
+          <td><span class="dev">Two-question survey (Level 1) as a quiz slide, not scored. Exit button.</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4. Questions for the SME</h2>
+    <ol class="questions">
+      <li>Is a handover visit by the outgoing worker realistic for most of your teams, or should the strong choice offer a phone introduction as an alternative?</li>
+      <li>Does the procedure set a timeframe for follow-up after a change of worker? The strong choice currently says "after the first two visits".</li>
+      <li>Should the scenario mention the client's right to make a complaint, or is that covered in another module?</li>
+    </ol>
+  </div>
+  <footer class="foot">Demonstration sample with original content, written by Dr Puja Joshi. <a href="index.html">Back to portfolio</a></footer>
+</article>
+</body>
+</html>

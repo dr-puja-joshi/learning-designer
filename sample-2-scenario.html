@@ -1,201 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- DEMONSTRATION SAMPLE by Dr. Puja Joshi — a Storyline-style branching scenario.
-     Neutral topic, original content. Edit the SCENARIO data below to make your own. -->
+<!-- Demonstration sample by Dr Puja Joshi: a branching conversation scenario.
+     Original content. Built as a web page so it opens without a login; for a live project this
+     would be authored in Articulate Storyline 360 (see the storyboard sample for the full spec). -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scenario · Responding with Empathy</title>
+<title>Responding with Empathy – branching scenario sample by Dr Puja Joshi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{
-  --bg1:#1e1b4b; --bg2:#312e81; --card:#ffffff; --ink:#1e2333; --ink-soft:#4b5268; --muted:#8b93a7;
-  --brand:#4f46e5; --brand-soft:#eef0ff; --line:#e7e9f4;
-  --good:#0f8a6a; --good-bg:#e5f6f0; --amber:#b5791b; --amber-bg:#fbf1dd; --bad:#c23a54; --bad-bg:#fbe9ed;
-  --shadow:0 30px 70px -30px rgba(10,8,40,.6);
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg1));color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.58;font-size:17px;display:flex;align-items:center;justify-content:center;padding:40px 18px;}
-.serif{font-family:"Fraunces",Georgia,serif;}
-.stage{width:100%;max-width:680px;}
-.head{text-align:center;color:#c7c9f5;margin-bottom:18px;}
-.head .k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#a5a8ec;}
-.head h1{font-family:"Fraunces",serif;color:#fff;font-size:clamp(26px,5vw,36px);font-weight:600;margin-top:8px;letter-spacing:-.01em;}
-.progress{display:flex;gap:6px;justify-content:center;margin:16px 0 22px;}
-.dot{width:34px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);transition:.3s;}
-.dot.on{background:#a5b4fc;} .dot.done{background:#34d399;}
-.card{background:var(--card);border-radius:22px;padding:34px;box-shadow:var(--shadow);}
-.scene{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:14px;}
-.setup{background:var(--brand-soft);border-radius:14px;padding:18px 20px;color:var(--ink-soft);font-size:15.5px;margin-bottom:20px;}
-.speaker{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;}
-.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(150deg,#c084fc,#6366f1);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:"Fraunces",serif;font-size:20px;}
-.bubble{background:#f4f5fb;border-radius:4px 16px 16px 16px;padding:15px 18px;font-size:17px;color:var(--ink);position:relative;}
-.bubble .who{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px;letter-spacing:.02em;}
-.prompt{font-weight:600;font-size:16px;margin-bottom:14px;color:var(--ink);}
-.choice{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:11px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.16s;}
-.choice:hover{border-color:var(--brand);box-shadow:0 6px 18px -10px rgba(79,70,229,.5);transform:translateY(-1px);}
-.choice .ltr{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.choice:disabled{cursor:default;opacity:.55;}
-.choice.picked{opacity:1;}
-.choice.best{border-color:var(--good);background:var(--good-bg);} .choice.best .ltr{background:#cdeee2;color:var(--good);}
-.choice.mid{border-color:var(--amber);background:var(--amber-bg);} .choice.mid .ltr{background:#f2e2bf;color:var(--amber);}
-.choice.poor{border-color:var(--bad);background:var(--bad-bg);} .choice.poor .ltr{background:#f4d4db;color:var(--bad);}
-.fb{border-radius:14px;padding:16px 18px;margin-top:6px;font-size:15px;}
-.fb .tag{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;display:block;}
-.fb.good{background:var(--good-bg);color:var(--good);} .fb.mid{background:var(--amber-bg);color:var(--amber);} .fb.poor{background:var(--bad-bg);color:var(--bad);}
-.next{margin-top:18px;width:100%;background:var(--brand);color:#fff;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;}
-.next:hover{background:#4038c9;}
-.result{text-align:center;}
-.result .ring{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:30px;font-weight:600;color:#fff;}
-.result h2{font-family:"Fraunces",serif;font-size:30px;font-weight:600;margin-bottom:10px;}
-.result p{color:var(--ink-soft);max-width:460px;margin:0 auto 20px;}
-.principles{text-align:left;background:#f4f5fb;border-radius:14px;padding:20px 22px;margin-bottom:22px;}
-.principles h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:12px;}
-.principles .p{display:flex;gap:11px;padding:7px 0;font-size:15px;color:var(--ink-soft);}
-.principles .p b{color:var(--good);}
-.restart{background:var(--brand-soft);color:var(--brand);border:none;border-radius:12px;padding:13px 26px;font-weight:600;cursor:pointer;font-family:inherit;font-size:15px;}
-.dnote{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 24px;margin-top:20px;}
-.dnote-h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a5b4fc;font-weight:700;margin-bottom:8px;}
-.dnote p{font-size:14.5px;line-height:1.62;color:#d4d7f2;margin:0;} .dnote b{color:#fff;}
-.foot{text-align:center;color:#a5a8ec;font-size:13px;margin-top:18px;line-height:1.7;}
-.foot a{color:#c7c9f5;}
+body{background:var(--wash);}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line);}
+.topbar .narrow{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:.95rem;}
+.topbar .t{color:var(--ink-2);}
+header.intro{padding:40px 0 20px;}
+header.intro p{color:var(--ink-2);margin-top:10px;}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--gum-tint);padding:12px 24px;font-size:.95rem;}
+.trust{display:flex;align-items:center;gap:10px;}
+.meter{display:flex;gap:4px;}
+.meter span{width:22px;height:8px;border-radius:4px;background:#c4d3cc;}
+.meter span.on{background:var(--gum);}
+.card{padding:28px 28px 30px;}
+.setup p{color:var(--ink-2);margin-bottom:12px;}
+.setup .role{background:var(--wash);border-radius:8px;padding:14px 16px;margin:14px 0 20px;}
+.speech{display:flex;gap:14px;align-items:flex-start;margin:4px 0 20px;}
+.face{width:48px;height:48px;border-radius:50%;flex-shrink:0;background:var(--gum-tint);color:var(--gum-dark);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.3rem;margin:4px;}
+.bubble{background:var(--wash);border-radius:4px 14px 14px 14px;padding:13px 16px;}
+.bubble .who{font-size:.85rem;color:var(--muted);font-weight:700;}
+.bubble .mood{font-size:.85rem;color:var(--muted);font-style:italic;}
+.prompt{font-weight:700;margin-bottom:12px;}
+.choice{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:13px 16px;margin-bottom:10px;font:inherit;color:var(--ink);cursor:pointer;}
+.choice:hover:not(:disabled){border-color:var(--gum);}
+.choice:disabled{cursor:default;color:var(--muted);}
+.choice.picked{color:var(--ink);border-color:var(--ink-2);}
+.coach{border-left:5px solid var(--wattle);background:#fdf8e6;border-radius:0 8px 8px 0;padding:14px 16px;margin:4px 0 16px;}
+.coach b{display:block;}
+.result h2{margin-bottom:10px;}
+.result p{color:var(--ink-2);margin-bottom:12px;}
+.path{list-style:none;margin:16px 0 22px;border:1px solid var(--line);border-radius:8px;}
+.path li{padding:12px 16px;border-bottom:1px solid var(--line);}
+.path li:last-child{border-bottom:none;}
+.path .r{font-size:.85rem;font-weight:700;}
+.r.best{color:var(--good);} .r.mid{color:var(--warn);} .r.poor{color:var(--bad);}
+.principles{padding-left:1.3em;color:var(--ink-2);margin-bottom:22px;}
+.principles li{margin:5px 0;}
+.note{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--wattle);border-radius:var(--radius);padding:26px 30px;margin:32px 0 16px;}
+.note h2{font-size:1.35rem;margin-bottom:12px;}
+.note dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;}
+.note dt{font-weight:700;} .note dd{color:var(--ink-2);}
+@media(max-width:600px){.note dl{grid-template-columns:1fr;gap:2px;} .note dd{margin-bottom:10px;} .card,.note{padding:22px;}}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="head">
-    <div class="k">Interactive Scenario · Community Services</div>
-    <h1>Responding with Empathy</h1>
+<div class="topbar"><div class="narrow"><a href="index.html">Back to portfolio</a><span class="t">Branching scenario sample</span></div></div>
+
+<main class="narrow">
+  <header class="intro">
+    <h1>Responding with empathy</h1>
+    <p>Practise a difficult conversation with a client whose regular support worker is changing. There are three decisions. What you say changes how Maria responds.</p>
+  </header>
+
+  <div class="stage">
+    <div class="status" aria-live="polite">
+      <span id="stepLabel">Before you start</span>
+      <span class="trust"><span>Maria's trust in you</span><span class="meter" id="meter" aria-hidden="true"></span><span id="trustText" class="small"></span></span>
+    </div>
+    <div class="card" id="card"></div>
   </div>
-  <div class="progress" id="progress"></div>
-  <div class="card" id="card"></div>
-  <div class="dnote">
-    <div class="dnote-h">Designer's note</div>
-    <p>You can't teach empathy with information alone — people learn it by making decisions and seeing what follows. I set three escalating decision points inside one relatable situation so learners deepen a single context instead of juggling many, and I wrote the feedback as coaching rather than a plain right-or-wrong. In a live build I author this in <b>Articulate Storyline</b> using branching layers and variables to track the learner's path.</p>
-  </div>
-  <div class="foot">
-    Developed by <b style="color:#fff">Puja Joshi</b> · Instructional Designer, Melbourne<br>
-    <a href="Dr_Puja_Joshi_Portfolio.html">← back to portfolio</a>
-  </div>
-</div>
+
+  <aside class="note" aria-labelledby="dn">
+    <h2 id="dn">Designer's notes</h2>
+    <dl>
+      <dt>Audience</dt><dd>Care coordinators and senior support workers in home and community care.</dd>
+      <dt>Objective</dt><dd>When a client is upset about a change to their care, respond by acknowledging their feelings, solving the problem with them, and agreeing on a follow-up.</dd>
+      <dt>Why a scenario</dt><dd>Empathy is a skill, not a fact, so learners practise it by making choices and seeing the effect. One situation with three escalating decisions lets them go deeper instead of switching context.</dd>
+      <dt>Branching</dt><dd>Each choice changes Maria's reply and her trust level, which carries forward. Learners see the consequence before the coaching, which is closer to real life than "correct" or "incorrect".</dd>
+      <dt>Feedback</dt><dd>Written as coaching from an experienced colleague. The final screen replays the learner's path so they can reflect on the pattern of their choices.</dd>
+      <dt>In production</dt><dd>Articulate Storyline 360, with a number variable for trust, triggers on each choice and a results slide driven by the variable. See the <a href="sample-4-storyboard.html">storyboard</a> for the full build spec.</dd>
+    </dl>
+  </aside>
+  <p class="small" style="margin-bottom:48px">Demonstration sample with original content, designed and built by Dr Puja Joshi. <a href="index.html">Back to portfolio</a></p>
+</main>
 
 <script>
-// ---- SCENARIO DATA (EDIT: change scene text and choices to build your own) ----
-const INTRO = {
-  scene:"The situation",
-  setup:"Maria, 68, has received home support for two years. A roster change means her regular support worker is being replaced. She's just been told — and she's upset. You're the coordinator, meeting her at home.",
-  start:true
-};
-const STEPS = [
- { scene:"Decision 1 of 3", who:"Maria", line:"So after two years you just swap my worker like I'm nothing? I don't want a stranger in my home.",
-   prompt:"How do you respond?",
-   choices:[
-     {t:"I understand it's frustrating, but the roster is already finalised.", r:"poor",
-      fb:"This shuts the conversation down. Leading with the constraint — before acknowledging Maria's feelings — signals that the system matters more than she does."},
-     {t:"I can hear how upsetting this is, Maria. Two years is a real relationship. Can you tell me what worries you most?", r:"best",
-      fb:"Excellent. You validated the emotion, named the relationship, and opened the door with a genuine question — the foundation of person-centred practice."},
-     {t:"Don't worry — the new worker is lovely, you'll be fine.", r:"mid",
-      fb:"Warm, but it rushes past Maria's feelings. Reassurance before understanding can feel dismissive."}
-   ]},
- { scene:"Decision 2 of 3", who:"Maria", line:"It took me so long to trust her. Now I have to explain everything again — my medications, how I like things done.",
-   prompt:"What's your next move?",
-   choices:[
-     {t:"The new worker will read your care plan, so you won't have to repeat much.", r:"mid",
-      fb:"Practical and true — but it answers the logistics, not the loss. Maria is talking about trust, not paperwork."},
-     {t:"That makes complete sense — trust takes time. What if we arranged a handover visit so your current worker introduces the new one?", r:"best",
-      fb:"Great problem-solving with Maria, not for her. A warm handover honours the relationship and eases the transition."},
-     {t:"Everyone has to adjust sometimes — it's part of the service.", r:"poor",
-      fb:"This minimises a real concern and puts the burden back on Maria. It erodes trust further."}
-   ]},
- { scene:"Decision 3 of 3", who:"Maria", line:"A handover might help… but what if the new person doesn't listen the way she does?",
-   prompt:"How do you close the conversation?",
-   choices:[
-     {t:"Let's write down your preferences together, and I'll check in after the first two visits to make sure it's working for you.", r:"best",
-      fb:"Perfect close. You gave Maria control (her preferences, in writing) and committed to follow-up — turning a worry into a plan."},
-     {t:"I'm sure it'll be fine — try not to worry.", r:"poor",
-      fb:"Well-meant, but it dismisses a legitimate fear and offers nothing concrete. Maria is left carrying the uncertainty."},
-     {t:"You can always call the office if there's a problem.", r:"mid",
-      fb:"A safety net, but a passive one — it waits for things to go wrong instead of setting Maria up to succeed."}
-   ]}
+// Scenario data. Each choice: text, rating, Maria's reaction, trust change, coaching.
+const STEPS=[
+ {line:"So after two years you just swap my worker like I'm nothing? I don't want a stranger in my home.",
+  choices:[
+   {t:"I understand it's frustrating, but the roster has already been finalised.",r:"poor",d:-1,
+    react:"Then why are you even here? It sounds like it's all been decided without me.",
+    coach:"Leading with the constraint tells Maria the system comes first. Acknowledge how she feels before you explain anything."},
+   {t:"I can hear how upsetting this is, Maria. Two years is a real relationship. What worries you most about the change?",r:"best",d:1,
+    react:"...It's not that I'm being difficult. She knows me. She knows how I like things.",
+    coach:"You named the feeling and the relationship, then asked an open question. Maria starts to tell you what's really going on."},
+   {t:"Don't worry, the new worker is lovely. You'll be fine.",r:"mid",d:0,
+    react:"You don't know that. You don't know what it's like having someone new in your house.",
+    coach:"Reassurance is kind, but it came before understanding. Maria feels her worry has been brushed aside."}
+  ]},
+ {line:"It took me so long to trust her. Now I'll have to explain everything again. My tablets, how I like things done.",
+  choices:[
+   {t:"The new worker will read your care plan, so you won't need to repeat much.",r:"mid",d:0,
+    react:"A care plan doesn't tell them that I can't manage the tablet bottles in the mornings.",
+    coach:"Practical and true, but it answers the paperwork, not the loss. Maria is talking about trust."},
+   {t:"That makes sense. Trust takes time. Would it help if your current worker came along to introduce the new one?",r:"best",d:1,
+    react:"She'd do that? Yes. Yes, I think that would help a lot.",
+    coach:"You're solving the problem with Maria rather than for her, and a handover visit respects the relationship she's losing."},
+   {t:"Everyone has to adjust sometimes. It's part of how the service works.",r:"poor",d:-1,
+    react:"Well, I suppose I don't have a choice then, do I.",
+    coach:"This puts the burden back on Maria. She's gone quiet, which often means she's stopped telling you what she needs."}
+  ]},
+ {line:"A handover might help. But what if the new person doesn't listen the way she does?",
+  choices:[
+   {t:"Let's write down your preferences together now, and I'll call you after the first two visits to see how it's going.",r:"best",d:1,
+    react:"Alright. I'd like that. Can we start with the mornings?",
+    coach:"Maria now has some control (her preferences in writing) and a commitment from you. A worry has become a plan."},
+   {t:"I'm sure it'll be fine. Try not to worry about it.",r:"poor",d:-1,
+    react:"That's what everyone says.",
+    coach:"Well meant, but it dismisses a real fear and offers nothing concrete. Maria is left holding the uncertainty."},
+   {t:"You can always call the office if there's a problem.",r:"mid",d:0,
+    react:"I don't like ringing up and complaining.",
+    coach:"A safety net, but a passive one. Many clients won't call. Offer to follow up yourself."}
+  ]}
 ];
-const SCORE={best:2,mid:1,poor:0};
-const LABEL={best:"Best response",mid:"Could be stronger",poor:"Needs rethinking"};
-let step=-1, total=0;
-
-const card=document.getElementById('card'), prog=document.getElementById('progress');
+const TRUST_WORDS=["Shut down","Guarded","Unsure","Opening up","Reassured"];
+const RATING={best:"Strong response",mid:"Could go further",poor:"Damaged trust"};
+const RING=["#a13a3a","#c0762a","#9a9a6a","#4f8a6f","#2f6250"];
+let step=-1,trust=1,path=[];
+const card=document.getElementById('card');
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-function drawProgress(){
-  prog.replaceChildren();
-  for(let i=0;i<STEPS.length;i++){
-    const d=el('div','dot'); if(i<step)d.classList.add('done'); else if(i===step)d.classList.add('on');
-    prog.appendChild(d);
-  }
+function drawStatus(){
+  document.getElementById('stepLabel').textContent=step<0?'Before you start':step>=STEPS.length?'Debrief':`Decision ${step+1} of ${STEPS.length}`;
+  const m=document.getElementById('meter');m.replaceChildren();
+  for(let i=0;i<4;i++){const s=el('span');if(i<trust)s.className='on';m.appendChild(s);}
+  document.getElementById('trustText').textContent=TRUST_WORDS[trust];
 }
-function showIntro(){
-  step=-1; total=0; drawProgress();
-  card.replaceChildren();
-  card.appendChild(el('div','scene',INTRO.scene));
-  card.appendChild(el('div','setup',INTRO.setup));
-  const b=el('button','next','Begin the conversation →');
-  b.addEventListener('click',()=>{step=0;renderStep();});
-  card.appendChild(b);
+function speech(line,mood){
+  const s=el('div','speech');const f=el('div','face','M');f.style.boxShadow='0 0 0 4px '+RING[trust];f.setAttribute('aria-hidden','true');s.appendChild(f);
+  const b=el('div','bubble');b.appendChild(el('div','who','Maria'));b.appendChild(document.createTextNode(line));
+  if(mood)b.appendChild(el('div','mood',mood));s.appendChild(b);return s;
 }
-function renderStep(){
-  drawProgress();
+function intro(){
+  step=-1;trust=1;path=[];drawStatus();
+  const w=el('div','setup');
+  w.appendChild(el('h2',null,'The situation'));
+  w.appendChild(el('p',null,'Maria is 72 and lives alone. She has had the same support worker three mornings a week for two years. Because of a roster change, that worker is moving to another area next week.'));
+  w.appendChild(el('p',null,'Maria found out from a phone call this morning, and she is upset.'));
+  const r=el('div','role');r.appendChild(el('strong',null,'Your role: '));r.appendChild(document.createTextNode('You are Maria\'s care coordinator. You\'ve come to her home to talk it through.'));w.appendChild(r);
+  const b=el('button','btn','Start the conversation');b.type='button';b.addEventListener('click',()=>{step=0;render();});w.appendChild(b);
+  card.replaceChildren(w);
+}
+function render(){
+  drawStatus();
   const s=STEPS[step];
-  card.replaceChildren();
-  card.appendChild(el('div','scene',s.scene));
-  const sp=el('div','speaker');
-  sp.appendChild(el('div','avatar',s.who.charAt(0)));
-  const bub=el('div','bubble'); bub.appendChild(el('div','who',s.who)); bub.appendChild(document.createTextNode(s.line));
-  sp.appendChild(bub); card.appendChild(sp);
-  card.appendChild(el('div','prompt',s.prompt));
-  const letters=['A','B','C','D'];
-  s.choices.forEach((c,i)=>{
-    const btn=el('button','choice'); btn.appendChild(el('span','ltr',letters[i]));
-    btn.appendChild(el('span',null,c.t));
-    btn.addEventListener('click',()=>pick(btn,c,s));
-    card.appendChild(btn);
+  card.replaceChildren(speech(s.line),el('p','prompt','What do you say?'));
+  s.choices.forEach(c=>{
+    const b=el('button','choice',c.t);b.type='button';b.addEventListener('click',()=>choose(b,c));card.appendChild(b);
   });
+  card.querySelector('.choice').focus();
 }
-function pick(btn,c,s){
-  total+=SCORE[c.r];
-  card.querySelectorAll('.choice').forEach(x=>{x.disabled=true;});
-  btn.classList.add('picked',c.r);
-  const fb=el('div','fb '+(c.r==='best'?'good':c.r));
-  fb.appendChild(el('span','tag',LABEL[c.r]));
-  fb.appendChild(document.createTextNode(c.fb));
-  card.appendChild(fb);
-  const nx=el('button','next',step<STEPS.length-1?'Continue →':'See how you did →');
-  nx.addEventListener('click',()=>{ if(step<STEPS.length-1){step++;renderStep();} else {showResult();} });
-  card.appendChild(nx);
+function choose(btn,c){
+  card.querySelectorAll('.choice').forEach(x=>x.disabled=true);btn.classList.add('picked');
+  trust=Math.max(0,Math.min(4,trust+c.d));path.push({t:c.t,r:c.r});drawStatus();
+  card.appendChild(speech(c.react));
+  const co=el('div','coach');co.setAttribute('role','status');co.appendChild(el('b',null,RATING[c.r]));co.appendChild(document.createTextNode(c.coach));card.appendChild(co);
+  const nx=el('button','btn',step<STEPS.length-1?'Continue':'Go to debrief');nx.type='button';
+  nx.addEventListener('click',()=>{step++;step<STEPS.length?render():result();});card.appendChild(nx);nx.focus();
 }
-function showResult(){
-  step=STEPS.length; drawProgress();
-  const max=STEPS.length*2, pct=total/max;
-  let color,label,msg;
-  if(pct>=0.83){color='#0f8a6a';label='Person-centred & empathetic';msg="You consistently led with empathy, worked with Maria rather than for her, and turned her worry into a concrete, follow-up plan.";}
-  else if(pct>=0.5){color='#b5791b';label='On the right track';msg="You showed real care. Sharpen the habit of validating feelings before offering solutions, and give Maria more control in the plan.";}
-  else{color='#c23a54';label='A more empathetic approach is needed';msg="Revisit the conversation. Acknowledge emotion first, solve problems with the person, and commit to follow-up rather than reassurance.";}
-  card.replaceChildren();
-  const wrap=el('div','result');
-  const ring=el('div','ring',total+'/'+max); ring.style.background=color;
-  wrap.appendChild(ring);
-  wrap.appendChild(el('h2',null,label));
-  wrap.appendChild(el('p',null,msg));
-  const pr=el('div','principles'); pr.appendChild(el('h3',null,'What great responses had in common'));
-  [['Acknowledge','the emotion before the logistics.'],['Collaborate','— solve problems with the person, not for them.'],['Empower','— give choice and control back to the person.'],['Follow up','— replace reassurance with a concrete commitment.']].forEach(([b,t])=>{
-    const p=el('div','p'); p.appendChild(el('b',null,b+' ')); p.appendChild(document.createTextNode(t)); pr.appendChild(p);
-  });
-  wrap.appendChild(pr);
-  const rb=el('button','restart','↺ Try the scenario again');
-  rb.addEventListener('click',showIntro);
-  wrap.appendChild(rb);
-  card.appendChild(wrap);
+function result(){
+  drawStatus();
+  const best=path.filter(p=>p.r==='best').length;
+  const w=el('div','result');
+  let h,m;
+  if(trust>=4){h='Maria trusts you to manage the change';m='You led with empathy, worked on the problem with her and finished with a commitment. Maria ends the conversation with a plan she helped make.';}
+  else if(trust>=2){h='Maria is willing to give it a go';m='You showed care, and the conversation moved forward. Look at where you went to solutions or reassurance before acknowledging how she felt.';}
+  else{h='Maria has stopped telling you what she needs';m='She may agree to the change, but she is unlikely to raise problems with you later. Try the scenario again and start by acknowledging her feelings.';}
+  w.appendChild(el('h2',null,h));w.appendChild(el('p',null,m));
+  w.appendChild(el('p',null,`You chose the strongest response in ${best} of ${STEPS.length} decisions. Here is your path:`));
+  const ol=el('ol','path');path.forEach((p,i)=>{const li=el('li');li.appendChild(el('div','r '+p.r,`Decision ${i+1}: ${RATING[p.r]}`));li.appendChild(document.createTextNode(p.t));ol.appendChild(li);});w.appendChild(ol);
+  w.appendChild(el('p',null,'What the strongest responses had in common:'));
+  const ul=el('ul','principles');['Acknowledge the feeling before the logistics.','Solve problems with the person, not for them.','Give choice and control back to the person.','Replace reassurance with a specific follow-up.'].forEach(t=>ul.appendChild(el('li',null,t)));w.appendChild(ul);
+  const b=el('button','btn secondary','Try again');b.type='button';b.addEventListener('click',intro);w.appendChild(b);
+  card.replaceChildren(w);
 }
-showIntro();
+intro();
 </script>
 </body>
 </html>
